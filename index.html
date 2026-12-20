@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZOPAIR — offline-first tools and templates for business</title>
+<meta name="description" content="ZOPAIR builds single-file, offline-first business software: sales and profit analyzers, finance ledgers, security and compliance utilities, and a white-label hotel booking system. Every product links to its live listing.">
+<meta name="color-scheme" content="light">
+<style>
+  :root{
+    --ink:#14202a;
+    --ink-2:#3d4d57;
+    --ink-3:#6b7b85;
+    --paper:#f7f5f0;
+    --card:#ffffff;
+    --line:#e0dbd0;
+    --line-2:#cfc8ba;
+    --brand:#0e5b62;
+    --brand-ink:#0a454b;
+    --sand:#efeae0;
+    --radius:3px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  a{color:var(--brand-ink);text-decoration:none;border-bottom:1px solid rgba(10,69,75,.28)}
+  a:hover{border-bottom-color:var(--brand-ink)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border:1px solid var(--line-2);z-index:5}
+
+  /* header */
+  header.top{border-bottom:1px solid var(--line);background:var(--paper)}
+  .top-inner{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+  .wordmark{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    font-size:19px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+    color:var(--ink);border:0;padding:12px 0;
+  }
+  .wordmark span{color:var(--brand)}
+  nav.main{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+  nav.main a{font-size:14px;color:var(--ink-2);border:0}
+  nav.main a:hover{color:var(--brand-ink)}
+
+  /* hero */
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:0 0 14px;
+  }
+  .hero h1{font-size:clamp(30px,5.2vw,46px);line-height:1.14;max-width:20ch}
+  .hero p.lead{margin:18px 0 0;max-width:62ch;color:var(--ink-2);font-size:17px}
+  .hero .facts{display:flex;gap:26px;flex-wrap:wrap;margin:26px 0 0;padding:0;list-style:none}
+  .hero .facts li{font-size:13px;color:var(--ink-3)}
+  .hero .facts strong{display:block;font-size:22px;color:var(--ink);font-weight:600;font-family:"Iowan Old Style",Palatino,Georgia,serif}
+
+  /* sections */
+  section.group{padding:44px 0 6px}
+  .group-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line-2);padding-bottom:10px;margin-bottom:22px}
+  .group-head h2{font-size:22px}
+  .group-head .count{margin-left:auto;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+  .group-note{margin:-8px 0 20px;color:var(--ink-3);font-size:14px;max-width:70ch}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;min-height:100%;
+  }
+  .card .top{display:flex;align-items:flex-start;gap:12px}
+  .card h3{font-size:17px;line-height:1.3;flex:1}
+  .price{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;color:var(--ink);white-space:nowrap;padding-top:2px}
+  .card p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.55}
+  .card .ar{font-size:16px;line-height:1.7}
+  .card .foot{margin-top:auto;padding-top:6px;font-size:13.5px}
+  .card .foot a{font-weight:600;border-bottom:1px solid rgba(10,69,75,.35)}
+  .tag{
+    display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--brand-ink);background:#e7f0f0;border:1px solid #cfe0e0;
+    padding:2px 7px;border-radius:2px;
+  }
+  .tag.plain{color:var(--ink-3);background:var(--sand);border-color:var(--line-2)}
+  .card.feature{border-color:var(--line-2);background:#fffdf8}
+
+  /* about + contact */
+  .about{padding:52px 0 8px;border-top:1px solid var(--line);margin-top:44px}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:26px}
+  .about h2{font-size:24px;margin-bottom:10px}
+  .about p{margin:0 0 12px;color:var(--ink-2);max-width:66ch}
+  .contact-box{background:var(--sand);border:1px solid var(--line-2);border-radius:var(--radius);padding:22px}
+  .contact-box h3{font-size:16px;margin-bottom:8px}
+  .contact-box p{margin:0 0 10px;font-size:14.5px;color:var(--ink-2)}
+  .contact-box .mail{font-size:15px;word-break:break-word}
+
+  footer.foot{margin-top:46px;background:var(--ink);color:#cfd8dc;padding:30px 0}
+  footer.foot .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px}
+  footer.foot a{color:#eaf1f1;border-bottom-color:rgba(234,241,241,.4)}
+  footer.foot .sep{color:#5d6f78}
+  footer.foot .right{margin-left:auto}
+
+  @media (min-width:760px){
+    .about-grid{grid-template-columns:1.4fr 1fr;gap:40px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .hero{padding:38px 0 30px}
+    nav.main{gap:14px;width:100%;padding-bottom:10px}
+    nav.main a{font-size:13px}
+    .cards{grid-template-columns:1fr}
+    .card{padding:18px 16px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#products">Skip to products</a>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="wordmark" href="#top">ZOP<span>AIR</span></a>
+    <nav class="main" aria-label="Sections">
+      <a href="#money">Money &amp; books</a>
+      <a href="#crm">CRM &amp; data</a>
+      <a href="#security">Security</a>
+      <a href="#cloud">Cloud &amp; engineering</a>
+      <a href="#hospitality">Travel</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ZOPAIR — digital products by Aly Zopair</p>
+      <h1>Software you run yourself, on your own machine.</h1>
+      <p class="lead">Most are single HTML files: open one in a browser and it works. A few are developer and compliance utilities that run locally from the command line. None of them needs an account or a server, and the files you feed them stay on your device. Everything is delivered through Gumroad, and every price below links to its live listing.</p>
+      <ul class="facts">
+        <li><strong>17</strong>products listed</li>
+        <li><strong>16</strong>live on Gumroad</li>
+        <li><strong>6</strong>categories</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="products">
+
+    <section class="group" id="money">
+      <div class="wrap">
+        <div class="group-head">
+          <h2>Money &amp; books</h2>
+          <span class="count">4 products</span>
+        </div>
+        <p class="group-note">Sales analysis, household and business ledgers, and invoice checking — for owners who need a clear number, not an accounting suite.</p>
+        <ul class="cards">
+          <li class="card">
+            <div class="top"><h3>Mizan Sales Analyzer (English Edition): Local Sales &amp; Profit Dashboard</h3><span class="price">$100</span></div>
+            <p>Local sales and profit dashboard for CSV/Excel exports. Runs in your browser, nothing uploaded. Not accounting or tax software.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/mizan-en" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3 class="ar" lang="ar" dir="rtl">ميزان (Mizan) — نظام تحليل أرباح المتاجر الذكي</h3><span class="price">$100</span></div>
+            <p>The Arabic edition of Mizan: a local browser tool that analyses store profits from your sales export. v0.2.0.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/jumwtt" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Separate Ledgers: Budget &amp; Profit Pack for Home-Business Owners</h3><span class="price">$100</span></div>
+            <p>Keeps household money and home-business profit in two clean ledgers, in one simple app, with reports and owner draws recorded as transfers.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/pufmfd" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Match — Invoice and Purchase Order Checker</h3><span class="price">$39</span></div>
+            <p>Compare invoice and purchase-order details to flag mismatches before approval or payment.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-invoice-po-check" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group" id="crm">
+      <div class="wrap">
+        <div class="group-head">
+          <h2>CRM &amp; data quality</h2>
+          <span class="count">2 products</span>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <div class="top"><h3>Zopair Dupe — CRM Duplicate Finder</h3><span class="price">$39</span></div>
+            <p>Find and review likely duplicate CRM records to support cleaner customer data and more reliable reporting.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-crm-dedupe" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Drift — Schema Drift Detector</h3><span class="price">$39</span></div>
+            <p>Compare structured schemas and highlight changes that may break data pipelines, integrations, or downstream consumers.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-schema-drift" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group" id="security">
+      <div class="wrap">
+        <div class="group-head">
+          <h2>Security &amp; compliance</h2>
+          <span class="count">5 products</span>
+        </div>
+        <p class="group-note">File encryption, redaction, access offboarding and audit evidence — all offline, so nothing leaves the machine it runs on.</p>
+        <ul class="cards">
+          <li class="card">
+            <div class="top"><h3>ZOPAIR Digital Shield: Offline File Encryptor</h3><span class="price">$100</span></div>
+            <p>Password-lock any file in your browser. Offline, self-service, one tool file, with an encrypted .zshield package to share.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/digital-shield" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Redact — Offline PII Redactor</h3><span class="price">$39</span></div>
+            <p>Finds and masks emails, phone numbers, card-number patterns, IP addresses, keys and IDs before you share a document. One HTML file, nothing uploaded.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-pii-redactor" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Exit — Offboarding Access Revocation Checklist</h3><span class="price">$39</span></div>
+            <p>Use a structured offboarding checklist to track account access revocation and reduce missed handover steps.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-offboarding-checklist" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>AEGIS Evidence — Starter Compliance Pack</h3><span class="price">$29</span></div>
+            <p>Signed, hash-linked AI-agent tool-call receipts with an offline verifier, CI workflow and audit-evidence templates. Node.js 20+, zero dependencies.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/aegis-evidence-starter" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>AEGIS Evidence — Enterprise Audit &amp; Governance Pack</h3><span class="price">$149</span></div>
+            <p>The AEGIS evidence lifecycle: cross-file key rotation, RFC 3161 timestamps, auditor handover, retention policy and internal team licence.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/aegis-evidence-enterprise" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group" id="cloud">
+      <div class="wrap">
+        <div class="group-head">
+          <h2>Cloud &amp; engineering</h2>
+          <span class="count">4 products</span>
+        </div>
+        <p class="group-note">Cost and configuration tools for teams running infrastructure: find what is idle, what is duplicated, and what will not deploy cleanly.</p>
+        <ul class="cards">
+          <li class="card">
+            <div class="top"><h3>Zopair Idle — Cloud Waste Finder</h3><span class="price">$39</span></div>
+            <p>Review cloud-resource and usage inputs to identify potential waste and prioritize cost-saving opportunities.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-cloud-waste" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Sprawl — SaaS Subscription Audit</h3><span class="price">$39</span></div>
+            <p>Audit SaaS subscriptions, surface duplicate or overlapping tools, and organize recurring software spend.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-saas-sprawl-audit" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Vector — Vector Database Sizing and Cost</h3><span class="price">$39</span></div>
+            <p>Estimate vector-database capacity and cost from workload assumptions to support early architecture planning.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-vector-db-sizing" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+          <li class="card">
+            <div class="top"><h3>Zopair Manifest — Kubernetes YAML Security Linter</h3><span class="price">$39</span></div>
+            <p>Lint Kubernetes YAML files locally and flag selected security misconfigurations before deployment.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-k8s-yaml-lint" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group" id="team">
+      <div class="wrap">
+        <div class="group-head">
+          <h2>Team productivity</h2>
+          <span class="count">1 product</span>
+        </div>
+        <ul class="cards">
+          <li class="card">
+            <div class="top"><h3>Zopair Actions — Meeting Notes to Action Items</h3><span class="price">$39</span></div>
+            <p>Turn meeting notes into structured action items with owners, due dates, and follow-up priorities.</p>
+            <div class="foot"><a href="https://zopair.gumroad.com/l/zopair-meeting-actions" target="_blank" rel="noopener">View on Gumroad</a></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group" id="hospitality">
+      <div class="wrap">
+        <div class="group-head">
+          <h2>Travel &amp; hospitality</h2>
+          <span class="count">1 product</span>
+        </div>
+        <p class="group-note">New, and not on sale yet. If you run a hotel, guest house or booking desk and want it under your own brand, get in touch.</p>
+        <ul class="cards">
+          <li class="card feature">
+            <div class="top">
+              <h3>White-label Hotel Booking System</h3>
+              <span class="tag plain">Not for sale yet</span>
+            </div>
+            <p>A single-file hotel booking and front-desk app: bookings, groups, new booking, monthly report, company settings, backup and import, and security. It runs offline in the browser, the data stays on the device encrypted, and the company name and logo are the operator's own — it is built to be white-labelled.</p>
+            <div class="foot"><a href="#contact">Ask about licensing</a> &nbsp;·&nbsp; <span style="color:var(--ink-3)">Price not set</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="about" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <h2>About ZOPAIR</h2>
+        <p>ZOPAIR is the label I publish under. I build small, focused business software: single-file tools that run offline in the browser, developer and compliance utilities, and finance templates for owners of small businesses.</p>
+        <p>I work on my own, from Egypt, and I ship the whole thing — the tool, the documentation and the listing. Products are sold and delivered through Gumroad; each listing page shows the current price, the files included and the licence.</p>
+        <p style="font-size:14px;color:var(--ink-3)">Prices on this page were checked against the live Gumroad listings on 20 December 2026 and are shown in US dollars. If a listing and this page ever disagree, the listing is right.</p>
+      </div>
+      <div class="contact-box" id="contact">
+        <h3>Contact</h3>
+        <p>Questions about a product, a licence, or the white-label hotel system:</p>
+        <p class="mail"><a href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a></p>
+        <p style="margin-top:14px">Store: <a href="https://zopair.gumroad.com" target="_blank" rel="noopener">zopair.gumroad.com</a></p>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 ZOPAIR · Aly Zopair</span>
+    <span class="sep">·</span>
+    <a href="https://zopair.gumroad.com" target="_blank" rel="noopener">Gumroad store</a>
+    <span class="sep">·</span>
+    <a href="mailto:zopairaly@gmail.com">zopairaly@gmail.com</a>
+    <span class="right">Prices in USD</span>
+  </div>
+</footer>
+
+</body>
+</html>
